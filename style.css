@@ -1,0 +1,141 @@
+/* Сайт Лагси. Цвета с её эфира: графит, белый, бледно-голубой, розовый только для щёк и сердечек. */
+@font-face { font-family: Manrope; font-weight: 200 800; font-display: swap; src: url(fonts/manrope-cyrillic-wght-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: Manrope; font-weight: 200 800; font-display: swap; src: url(fonts/manrope-latin-wght-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+20BD, U+2122, U+2191, U+2193, U+2212; }
+
+:root { color-scheme: dark; --coal: #23262f; --deep: #191b22; --ice: #a9d2f8; --snow: #f7f9fc; --ink: #1c1e26; --mute: #aeb6c4; --pink: #ff9db0;
+  --big: Unbounded, Manrope, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body { margin: 0; background: var(--coal); color: var(--snow); font: 500 17px/1.55 Manrope, "Segoe UI", system-ui, sans-serif; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
+img, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, p, dl, dd, ul { margin: 0; padding: 0; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--ice); outline-offset: 3px; border-radius: 10px; }
+h2 { font: 800 clamp(30px, 5vw, 50px)/1.08 var(--big); letter-spacing: -.02em; text-wrap: balance; }
+.lead { margin-top: 14px; font-size: 19px; max-width: 34em; text-wrap: pretty; }
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+
+/* шапка */
+header { position: sticky; top: 0; z-index: 9; display: flex; align-items: center; gap: 26px; padding: 10px max(20px, calc(50vw - 580px)); background: var(--coal); }
+.logo { font: 800 20px/1 var(--big); text-decoration: none; margin-right: auto; padding-block: 12px; }
+nav { display: flex; gap: 24px; }
+nav a { text-decoration: none; padding-block: 10px; font-weight: 600; font-size: 16px; color: var(--mute); }
+nav a:hover { color: var(--snow); }
+
+/* кнопки */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 8px 22px; border-radius: 18px; font-weight: 800; text-decoration: none; transition: translate .15s, background .15s; }
+.btn:hover { translate: 0 -2px; }
+.btn:active { translate: 0 1px; }
+.btn svg { width: 26px; height: 26px; flex: none; }
+.btn span { display: grid; line-height: 1.25; text-align: left; }
+.btn small { font-size: 14px; font-weight: 600; opacity: .78; }
+.small { min-height: 44px; padding-inline: 18px; border-radius: 14px; }
+.ice { background: var(--ice); color: var(--ink); }
+.snow { background: var(--snow); color: var(--ink); }
+.glass { background: #363b48; color: var(--snow); }
+.dark { background: var(--ink); color: var(--snow); }
+.line { box-shadow: inset 0 0 0 2px var(--ink); }
+.links { display: grid; gap: 10px; }
+.links .btn { justify-content: flex-start; }
+.row { display: flex; flex-wrap: wrap; }
+
+/* первый экран */
+.hero { position: relative; overflow: clip; background: var(--coal); transition: filter .6s; }
+.scene { position: relative; height: min(46svh, 118vw); min-height: 290px; }
+.ring { position: absolute; left: 50%; top: 16%; width: min(94vw, 62svh); translate: -50% 0; }
+.orbit { transform-origin: 300px 300px; animation: turn 60s linear infinite; }
+h1 { position: absolute; inset: 0 0 auto; text-align: center; font: 800 min(23.5vw, 17svh)/1 var(--big); letter-spacing: -.05em; color: var(--snow); }
+#girl { position: absolute; left: 50%; bottom: -34%; height: 118%; aspect-ratio: 795 / 1088; translate: -50% 0; padding: 0; border: 0; background: none; cursor: pointer; }
+#pose { width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 90%; }
+.hop { animation: hop .42s cubic-bezier(.3, 1.6, .5, 1); }
+.intro { position: relative; z-index: 2; padding: 0 20px 28px; background: var(--coal); }
+.who { padding-top: 14px; font-weight: 700; text-align: center; text-wrap: balance; }
+.say { position: relative; margin: 12px 0 14px; padding: 13px 18px; border-radius: 18px; background: var(--deep); color: var(--mute); font-size: 16px; min-height: 76px; display: grid; align-items: center; }
+.num { position: absolute; top: 26%; font: 800 min(20vw, 130px)/1 var(--big); color: var(--ice); opacity: 0; scale: .3; transition: .35s cubic-bezier(.3, 1.7, .5, 1); pointer-events: none; }
+.six { left: 5%; rotate: -10deg; } .seven { right: 5%; rotate: 10deg; }
+.cinema { position: absolute; inset: auto 0 5%; text-align: center; font: 800 min(7.4vw, 46px)/1 var(--big); opacity: 0; transition: opacity .5s; pointer-events: none; text-shadow: 0 2px 0 #000, 0 0 16px #000; }
+[data-pose=sixseven] .num { opacity: 1; scale: 1; animation: weigh 1s ease-in-out infinite alternate; }
+[data-pose=sixseven] .seven { animation-direction: alternate-reverse; }
+[data-pose=cinema] { filter: grayscale(1); }
+[data-pose=cinema] .cinema { opacity: 1; }
+.hero::before, .hero::after { content: ""; position: absolute; inset: 0 0 auto; height: 0; background: #000; z-index: 3; transition: height .5s; }
+.hero::after { inset: auto 0 0; }
+[data-pose=cinema]::before, [data-pose=cinema]::after { height: 20px; }
+
+/* досье: белый лист, над ним подол её юбки в горошек */
+.dossier, .author { background: var(--snow); color: var(--ink); }
+.dossier::before { content: ""; display: block; height: 72px; background: radial-gradient(circle, #fff 5px, transparent 5.6px) 0 0 / 34px 34px, radial-gradient(circle, #fff 5px, transparent 5.6px) 17px 17px / 34px 34px, var(--deep); }
+.dossier .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 40px; padding-top: 64px; align-items: end; }
+.dossier .wrap > div { padding-bottom: 72px; }
+dl { margin-top: 30px; }
+dl > div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 6px 20px; padding: 14px 0; border-top: 2px solid #dfe4ec; }
+dt { font-weight: 600; color: #5c6475; }
+dd { font-weight: 700; }
+
+/* рожицы: голубое поле */
+.faces { background: var(--ice); color: var(--ink); padding-block: 72px 80px; }
+#grid { list-style: none; margin-top: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+#grid li { background: var(--snow); border-radius: 22px; overflow: hidden; text-align: center; font-weight: 700; padding-bottom: 12px; }
+#grid img { width: 100%; aspect-ratio: 4 / 3; background: #dfeefc; margin-bottom: 10px; transition: scale .2s; transform-origin: 50% 100%; }
+#grid li:hover img { scale: 1.06; }
+
+/* как говорить */
+.talk { background: var(--coal); }
+.talk .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: end; padding-top: 72px; }
+.talk .wrap > div { padding-bottom: 76px; }
+.talk dl > div { grid-template-columns: 7em minmax(0, 1fr); border-color: #3b404d; }
+.talk dt { font: 600 18px/1.5 var(--big); color: var(--ice); }
+.talk dd { font-weight: 500; }
+
+/* создатель: полоски её рукава */
+.author::before { content: ""; display: block; height: 54px; background: repeating-linear-gradient(90deg, var(--snow) 0 46px, var(--deep) 46px 62px); }
+.author .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; padding-block: 72px 80px; }
+.author svg { width: 100%; }
+.author p { margin-top: 16px; font-size: 18px; max-width: 36em; }
+.author .links { margin-top: 26px; }
+
+.end { background: var(--deep); }
+.end .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; padding-top: 64px; }
+.end .wrap > div { padding-bottom: 72px; }
+.end .links { margin-top: 26px; max-width: 460px; }
+footer { background: #111319; color: var(--mute); padding: 26px max(20px, calc(50vw - 580px)) 34px; display: flex; flex-wrap: wrap; gap: 8px 40px; justify-content: space-between; font-size: 15px; }
+
+@keyframes turn { to { transform: rotate(1turn); } }
+@keyframes hop { 0% { transform: scale(1.05, .93); } 55% { transform: scale(.98, 1.03); } 100% { transform: none; } }
+@keyframes weigh { from { translate: 0 22px; } to { translate: 0 -22px; } }
+
+/* широкий экран: слово во всю ширину, она посередине, справа кнопки */
+@media (min-width: 1040px) {
+  .hero { min-height: calc(100svh - 64px); display: grid; }
+  .scene { grid-area: 1 / 1; height: calc(100svh - 64px); min-height: 600px; max-height: 900px; }
+  h1 { font-size: min(25vw, 44svh); top: 1%; }
+  .ring { width: min(56vw, 84svh); top: 17%; }
+  #girl { height: 92%; bottom: -4%; }
+  .intro { grid-area: 1 / 1; align-self: end; justify-self: center; width: min(1160px, 100% - 40px); padding: 0 0 48px; background: none; display: grid; grid-template-columns: 290px 300px; justify-content: space-between; align-items: end; pointer-events: none; }
+  .intro > * { pointer-events: auto; }
+  .who { grid-column: 1; text-align: left; font-size: 19px; }
+  .say { grid-column: 1; margin-bottom: 0; }
+  .intro .links { grid-column: 2; grid-row: 1 / 3; }
+  .num { top: 40%; font-size: 150px; } .six { left: 24%; } .seven { right: 24%; }
+  .cinema { bottom: 15%; font-size: min(2.8vw, 36px); }
+}
+@media (max-width: 760px) {
+  nav { display: none; }
+  .intro .btn { min-height: 52px; } .intro .links { gap: 8px; }
+  .say { min-height: 72px; padding-block: 10px; margin-block: 10px 12px; }
+  [data-pose=cinema]::before, [data-pose=cinema]::after { height: 10px; }
+  .dossier .wrap, .talk .wrap, .author .wrap, .end .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .dossier .wrap > div, .talk .wrap > div { padding-bottom: 0; }
+  .talk .wrap { padding-bottom: 56px; }
+  .dossier .wrap, .talk .wrap, .author .wrap { padding-top: 52px; }
+  .dossier img, .talk img, .end img { width: min(300px, 78%); margin-inline: auto; }
+  .talk img { order: 2; margin-bottom: -56px; }
+  .end .wrap > img { order: 2; }
+  .end .wrap > div { padding-bottom: 8px; }
+  .author svg { width: 260px; margin-inline: auto; }
+  dl > div { grid-template-columns: 7.6em minmax(0, 1fr); }
+  .talk dl > div { grid-template-columns: minmax(0, 1fr); }
+  #grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .faces { padding-block: 52px 56px; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
