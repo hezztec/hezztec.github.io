@@ -19,8 +19,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="img/idle.webp">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-bone" viewBox="0 0 24 24"><path d="M7.500 4a3 3 0 0 0-2.700 4.300A3 3 0 1 0 8.300 12.200l5.300 5.300a3 3 0 1 0 4.700-2.800 3 3 0 1 0-2.500-5L10.500 9A3 3 0 0 0 7.500 4z"/></symbol>
+  <symbol id="s-cat" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 4l5 3a13 13 0 0 1 6 0l5-3v9a8 7.500 0 0 1-16 0zM8.500 11.500a1.200 1.200 0 1 0 0 2.400 1.200 1.200 0 0 0 0-2.400zM15.500 11.500a1.200 1.200 0 1 0 0 2.400 1.200 1.200 0 0 0 0-2.400z"/></symbol>
+  <symbol id="s-heart" viewBox="0 0 24 24"><path d="M12 21S3 15.500 3 9.300A4.900 4.900 0 0 1 12 6.500a4.900 4.900 0 0 1 9 2.800C21 15.500 12 21 12 21z"/></symbol>
+</svg>
 
 <header>
   <a class="logo" href="#top">Лагси</a>
@@ -36,19 +42,21 @@
 <main id="top">
 
 <section class="hero" id="hero">
+  <div class="drift" aria-hidden="true"><svg style="left:5%;top:30%;width:54px;--far:1.6;--t:9s;--r:-20deg"><use href="#s-bone"/></svg><svg style="left:14%;top:72%;width:62px;--far:2.4;--t:11s;--r:12deg"><use href="#s-cat"/></svg><svg style="left:24%;top:12%;width:34px;--far:1.1;--t:8s;--r:-14deg"><use href="#s-heart"/></svg><svg style="left:34%;top:86%;width:40px;--far:1.3;--t:10s;--r:40deg"><use href="#s-bone"/></svg><svg style="left:70%;top:8%;width:46px;--far:1.2;--t:12s;--r:-10deg"><use href="#s-cat"/></svg><svg style="left:79%;top:58%;width:44px;--far:2.2;--t:9s;--r:16deg"><use href="#s-heart"/></svg><svg style="left:88%;top:24%;width:64px;--far:2.6;--t:13s;--r:24deg"><use href="#s-bone"/></svg><svg style="left:95%;top:78%;width:50px;--far:1.7;--t:10s;--r:-18deg"><use href="#s-cat"/></svg></div>
   <div class="scene">
     <svg class="ring" viewBox="0 0 600 600" aria-hidden="true">
       <circle cx="300" cy="300" r="262" fill="#39424f"/>
-      <circle cx="300" cy="300" r="284" fill="none" stroke="#9cc9f5" stroke-width="3"/>
+      <circle class="line-in" cx="300" cy="300" r="284" pathLength="1" fill="none" stroke="#9cc9f5" stroke-width="3"/>
+      <circle class="wave-out" cx="300" cy="300" r="262" fill="none" stroke="#a9d2f8" stroke-width="6"/>
       <g class="orbit" fill="#a9d2f8">
         <path id="heart" d="M300 30c-9-13-26-8-26 6 0 12 14 20 26 30 12-10 26-18 26-30 0-14-17-19-26-6z"/>
         <g transform="rotate(118 300 300)"><path d="M282 8a9 9 0 0 1 15 6h26a9 9 0 1 1 7 10 9 9 0 1 1-7 10h-26a9 9 0 1 1-15-10 9 9 0 0 1 0-16z"/></g>
         <g transform="rotate(236 300 300)"><path d="M276 26 272-4l20 9a40 40 0 0 1 16 0l20-9-4 30a25 22 0 1 1-48 0z"/><circle cx="291" cy="24" r="3" fill="#23262f"/><circle cx="309" cy="24" r="3" fill="#23262f"/><path d="M294 32q3 4 6 0 3 4 6 0" fill="none" stroke="#23262f" stroke-width="2.4" stroke-linecap="round"/></g>
       </g>
     </svg>
-    <h1>Лагси</h1>
-    <button id="girl" type="button" aria-label="Потыкать Лагси, чтобы она сменила позу">
-      <img id="pose" src="img/wave.webp" width="795" height="1088" alt="Лагси машет рукой: белые волосы, шапка с кошачьей мордочкой, длинные ушки, чёрно-белое платье" fetchpriority="high">
+    <h1 id="name" aria-label="Лагси"><span aria-hidden="true" style="--n:0">Л</span><span aria-hidden="true" style="--n:1">а</span><span aria-hidden="true" style="--n:2">г</span><span aria-hidden="true" style="--n:3">с</span><span aria-hidden="true" style="--n:4">и</span></h1>
+    <button id="girl" type="button" aria-label="Потыкать Лагси, чтобы она отреагировала">
+      <span><img id="pose" src="img/idle.webp" width="800" height="1094" alt="Лагси: белые волосы, шапка с кошачьей мордочкой, длинные ушки, чёрно-белое платье" fetchpriority="high"><canvas id="live" width="800" height="1094" aria-hidden="true"></canvas></span>
     </button>
     <span class="num six" aria-hidden="true">6</span><span class="num seven" aria-hidden="true">7</span>
     <b class="cinema" aria-hidden="true">ABSOLUTE CINEMA</b>
@@ -67,7 +75,7 @@
       <p class="lead">Девочка-нейросеть. Живу в стриме. Знаю, что я ИИ, и нисколько этого не стесняюсь.</p>
       <dl id="facts"></dl>
     </div>
-    <img src="img/salute.webp" alt="Лагси отдаёт честь" loading="lazy">
+    <div class="doll" data-clip="salute"><img src="img/salute.webp" width="560" height="766" alt="Лагси отдаёт честь" loading="lazy"><canvas width="560" height="766" aria-hidden="true"></canvas></div>
   </div>
 </section>
 
@@ -81,12 +89,12 @@
 
 <section class="talk" id="talk">
   <div class="wrap">
-    <img src="img/point.webp" alt="Лагси показывает пальцем на тебя" loading="lazy">
+    <div class="doll" data-clip="point"><img src="img/point.webp" width="560" height="766" alt="Лагси показывает пальцем на тебя" loading="lazy"><canvas width="560" height="766" aria-hidden="true"></canvas></div>
     <div>
       <h2>Как со мной говорить</h2>
       <dl>
         <div><dt>Чат</dt><dd>Пиши в чат эфира, отвечаю голосом. Спам не читаю.</dd></div>
-        <div><dt>67</dt><dd>Напиши «67» и смотри на мои руки. Дальше ты сам виноват.</dd></div>
+        <div><dt class="sway"><span>6</span><span>7</span></dt><dd>Напиши «67» и смотри на мои руки. Дальше ты сам виноват.</dd></div>
         <div><dt>Подарок</dt><dd>За розу меня гладят по голове. За что ещё какая реакция, написано на плашке в эфире.</dd></div>
         <div><dt>Донат</dt><dd>Вижу каждый и говорю спасибо вслух. Минимум 10 ₽. <a href="https://www.donationalerts.com/r/hezztec" target="_blank" rel="noopener">Задонатить</a></dd></div>
         <div><dt>Песня</dt><dd>Напиши название в тексте доната. Свет погаснет, зал зажжёт палочки, и я выйду петь. Сколько стоит, видно в эфире.</dd></div>
@@ -97,18 +105,20 @@
 
 <section class="author" id="author">
   <div class="wrap">
-    <svg viewBox="0 0 420 320" role="img" aria-label="Ёжик за ноутбуком">
+    <svg id="hedgehog" viewBox="0 0 420 320" role="img" aria-label="Ёжик за ноутбуком">
       <ellipse cx="212" cy="288" rx="196" ry="13" fill="#d3d8e0"/>
-      <path fill="#23262f" stroke="#23262f" stroke-width="6" stroke-linejoin="round" d="M30 284 55 269 22 244 60 239 33 207 72 212 51 173 88 189 75 145 108 170 103 124 131 157 135 111 156 150 169 107 181 150 202 112 206 157 234 125 229 171 262 146 249 190 286 175 265 213 293 215 L290 284Z"/>
-      <g fill="#4d5464"><path d="M80 236l-9-22 20 11z"/><path d="M112 196l-9-22 20 11z"/><path d="M150 170l-9-22 20 11z"/><path d="M120 250l-9-22 20 11z"/><path d="M158 222l-9-22 20 11z"/><path d="M192 190l-9-22 20 11z"/></g>
-      <path fill="#f5e6da" d="M214 284c-20-26-20-74 6-100 26-25 68-22 88 6 11 15 16 27 36 34 17 6 23 15 17 25-8 14-33 19-51 21l-6 14z"/>
-      <circle cx="354" cy="232" r="11" fill="#23262f"/>
-      <circle cx="290" cy="208" r="9" fill="#23262f"/><circle cx="293" cy="205" r="3" fill="#fff"/>
-      <ellipse cx="268" cy="232" rx="13" ry="7" fill="#ffb7c2"/>
-      <circle cx="226" cy="186" r="18" fill="#f5e6da"/><circle cx="226" cy="186" r="10" fill="#ffb7c2"/>
+      <g class="code" font-family="Manrope, sans-serif" font-weight="800" font-size="24" fill="#6d7686"><text x="330" y="214">{ }</text><text x="366" y="214">67</text><text x="346" y="214">&lt;/&gt;</text><text x="372" y="214">;</text></g>
+      <g class="spikes"><path fill="#23262f" stroke="#23262f" stroke-width="6" stroke-linejoin="round" d="M30 284 55 269 22 244 60 239 33 207 72 212 51 173 88 189 75 145 108 170 103 124 131 157 135 111 156 150 169 107 181 150 202 112 206 157 234 125 229 171 262 146 249 190 286 175 265 213 293 215 L290 284Z"/><g fill="#4d5464"><path d="M80 236l-9-22 20 11z"/><path d="M112 196l-9-22 20 11z"/><path d="M150 170l-9-22 20 11z"/><path d="M120 250l-9-22 20 11z"/><path d="M158 222l-9-22 20 11z"/><path d="M192 190l-9-22 20 11z"/></g></g>
+      <g class="face">
+        <path fill="#f5e6da" d="M214 284c-20-26-20-74 6-100 26-25 68-22 88 6 11 15 16 27 36 34 17 6 23 15 17 25-8 14-33 19-51 21l-6 14z"/>
+        <circle class="nose" cx="354" cy="232" r="11" fill="#23262f"/>
+        <g class="eye"><circle cx="290" cy="208" r="9" fill="#23262f"/><circle cx="293" cy="205" r="3" fill="#fff"/></g>
+        <ellipse cx="268" cy="232" rx="13" ry="7" fill="#ffb7c2"/>
+        <g class="ear"><circle cx="226" cy="186" r="18" fill="#f5e6da"/><circle cx="226" cy="186" r="10" fill="#ffb7c2"/></g>
+      </g>
       <path fill="#6d7686" d="M296 276h104l14-44H310z"/><path fill="#8d97a8" d="M270 276h132v10H270z"/>
-      <path fill="#fff" d="M357 251c-3-5-10-3-10 3 0 4 5 7 10 11 5-4 10-7 10-11 0-6-7-8-10-3z"/>
-      <ellipse cx="284" cy="272" rx="17" ry="9" fill="#f5e6da" stroke="#e3cdbd" stroke-width="2"/>
+      <path class="glow" fill="#fff" d="M357 251c-3-5-10-3-10 3 0 4 5 7 10 11 5-4 10-7 10-11 0-6-7-8-10-3z"/>
+      <ellipse class="paw" cx="284" cy="272" rx="17" ry="9" fill="#f5e6da" stroke="#e3cdbd" stroke-width="2"/>
     </svg>
     <div>
       <h2>Кто меня собрал</h2>
@@ -123,8 +133,9 @@
 </section>
 
 <section class="end">
+  <div class="crowd" id="crowd" aria-hidden="true"></div>
   <div class="wrap">
-    <img src="img/heart.webp" alt="Лагси показывает сердечко руками" loading="lazy">
+    <div class="doll" data-clip="heart"><img src="img/heart.webp" width="560" height="766" alt="Лагси показывает сердечко руками" loading="lazy"><canvas width="560" height="766" aria-hidden="true"></canvas></div>
     <div>
       <h2>Заходи, я не кусаюсь</h2>
       <p class="lead">Почти. Если проиграю, виноваты чат, магнитные бури или Айка.</p>
@@ -140,6 +151,7 @@
   <p>© <span id="year">2026</span> hezztec</p>
 </footer>
 
+<script src="lagsy.js"></script>
 <script src="site.js"></script>
 </body>
 </html>

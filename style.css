@@ -39,34 +39,62 @@ nav a:hover { color: var(--snow); }
 .links .btn { justify-content: flex-start; }
 .row { display: flex; flex-wrap: wrap; }
 
+.beat svg { animation: beat 2.2s infinite; }
+.note:hover svg { animation: nudge .5s; } .plane:hover svg { animation: fly .6s; }
+.intro .btn { animation: up .7s backwards cubic-bezier(.25, 1.3, .5, 1); } .intro .btn:nth-child(1) { animation-delay: .5s; } .intro .btn:nth-child(2) { animation-delay: .6s; } .intro .btn:nth-child(3) { animation-delay: .7s; }
+
+/* появление разделов при прокрутке; без скрипта всё видно сразу */
+.wait { opacity: 0; }
+.wait.here { opacity: 1; animation: up .7s calc(var(--n) * 60ms) backwards cubic-bezier(.25, 1.25, .5, 1); }
+dl > .wait.here { animation-name: side; }
+#grid .wait.here { animation-name: pop; }
+.doll.wait.here { animation: bob 1s cubic-bezier(.25, 1.2, .5, 1) backwards; }
+.dossier .wrap, .talk .wrap, .end .wrap { overflow: clip; overflow-clip-margin: 24px; }
+
 /* первый экран */
 .hero { position: relative; overflow: clip; background: var(--coal); transition: filter .6s; }
 .scene { position: relative; height: min(46svh, 118vw); min-height: 290px; }
 .ring { position: absolute; left: 50%; top: 16%; width: min(94vw, 62svh); translate: -50% 0; }
-.orbit { transform-origin: 300px 300px; animation: turn 60s linear infinite; }
-h1 { position: absolute; inset: 0 0 auto; text-align: center; font: 800 min(23.5vw, 17svh)/1 var(--big); letter-spacing: -.05em; color: var(--snow); }
-#girl { position: absolute; left: 50%; bottom: -34%; height: 118%; aspect-ratio: 795 / 1088; translate: -50% 0; padding: 0; border: 0; background: none; cursor: pointer; }
-#pose { width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 90%; }
-.hop { animation: hop .42s cubic-bezier(.3, 1.6, .5, 1); }
+.orbit { transform-origin: 300px 300px; animation: turn 40s linear infinite; }
+.line-in { stroke-dasharray: 1; animation: draw 1.4s .25s cubic-bezier(.6, 0, .2, 1) backwards; }
+.wave-out { opacity: 0; transform-origin: 300px 300px; }
+.ripple .wave-out { animation: ripple .9s ease-out; }
+.ring > circle:first-child { transform-origin: 300px 300px; animation: grow .8s .1s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+/* Фигурки с её эфира: плывут на фоне, ближние заметнее отстают от курсора. */
+.drift { position: absolute; inset: 0; }
+.drift svg { position: absolute; aspect-ratio: 1; fill: #303541; rotate: var(--r); translate: calc(var(--mx, 0) * var(--far) * -14px) calc(var(--my, 0) * var(--far) * -10px); animation: float var(--t) ease-in-out infinite alternate; }
+h1 { position: absolute; inset: 0 0 auto; text-align: center; font: 800 min(23.5vw, 17svh)/1 var(--big); letter-spacing: -.05em; color: var(--snow); translate: calc(var(--mx, 0) * -10px) calc(var(--sy, 0) * .22px); }
+h1 span { display: inline-block; animation: rise .8s calc(var(--n) * 70ms) cubic-bezier(.25, 1.5, .5, 1) backwards; }
+h1.jump span { animation: leap .6s calc(var(--n) * 55ms) cubic-bezier(.3, 0, .4, 1); }
+#girl { position: absolute; left: 50%; bottom: -34%; height: 118%; aspect-ratio: 800 / 1094; translate: calc(-50% + var(--mx, 0) * 12px) 0; padding: 0; border: 0; background: none; cursor: pointer; }
+#girl > span { display: block; position: relative; height: 100%; transform-origin: 50% 80%; animation: peek .9s .35s cubic-bezier(.25, 1.35, .5, 1) backwards; }
+#pose { width: 100%; height: 100%; }
+#live, .doll canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.alive canvas { opacity: 1 !important; } .alive img { opacity: 0; }
+#girl.hop > span { animation: hop .42s cubic-bezier(.3, 1.6, .5, 1); }
+.bit { position: absolute; z-index: 1; font: 800 26px/1 var(--big); color: var(--ice); pointer-events: none; will-change: transform; }
+.bit svg { width: 30px; fill: currentColor; } .pink { color: var(--pink); }
 .intro { position: relative; z-index: 2; padding: 0 20px 28px; background: var(--coal); }
 .who { padding-top: 14px; font-weight: 700; text-align: center; text-wrap: balance; }
-.say { position: relative; margin: 12px 0 14px; padding: 13px 18px; border-radius: 18px; background: var(--deep); color: var(--mute); font-size: 16px; min-height: 76px; display: grid; align-items: center; }
+.say .ahead { opacity: 0; }
+.say { position: relative; margin: 12px 0 14px; padding: 13px 18px; border-radius: 18px; background: var(--deep); color: var(--mute); font-size: 16px; min-height: 76px; align-content: center; }
 .num { position: absolute; top: 26%; font: 800 min(20vw, 130px)/1 var(--big); color: var(--ice); opacity: 0; scale: .3; transition: .35s cubic-bezier(.3, 1.7, .5, 1); pointer-events: none; }
 .six { left: 5%; rotate: -10deg; } .seven { right: 5%; rotate: 10deg; }
-.cinema { position: absolute; inset: auto 0 5%; text-align: center; font: 800 min(7.4vw, 46px)/1 var(--big); opacity: 0; transition: opacity .5s; pointer-events: none; text-shadow: 0 2px 0 #000, 0 0 16px #000; }
-[data-pose=sixseven] .num { opacity: 1; scale: 1; animation: weigh 1s ease-in-out infinite alternate; }
-[data-pose=sixseven] .seven { animation-direction: alternate-reverse; }
+.cinema { position: absolute; inset: auto 0 5%; text-align: center; font: 800 min(6.7vw, 46px)/1 var(--big); opacity: 0; transition: opacity .5s; pointer-events: none; text-shadow: 0 2px 0 #000, 0 0 16px #000; }
+/* Качаются в такт её ладоням: шесть качков по 0,44 с, первой идёт вверх «6». */
+[data-pose=sixseven] .num { opacity: 1; scale: 1; animation: weigh .88s .42s linear infinite; }
+[data-pose=sixseven] .seven { animation-delay: -.02s; }
 [data-pose=cinema] { filter: grayscale(1); }
-[data-pose=cinema] .cinema { opacity: 1; }
+[data-pose=cinema] .cinema { opacity: 1; transition: opacity .9s 1.2s; animation: title 5s 1.2s ease-out backwards; }
 .hero::before, .hero::after { content: ""; position: absolute; inset: 0 0 auto; height: 0; background: #000; z-index: 3; transition: height .5s; }
 .hero::after { inset: auto 0 0; }
 [data-pose=cinema]::before, [data-pose=cinema]::after { height: 20px; }
 
 /* досье: белый лист, над ним подол её юбки в горошек */
 .dossier, .author { background: var(--snow); color: var(--ink); }
-.dossier::before { content: ""; display: block; height: 72px; background: radial-gradient(circle, #fff 5px, transparent 5.6px) 0 0 / 34px 34px, radial-gradient(circle, #fff 5px, transparent 5.6px) 17px 17px / 34px 34px, var(--deep); }
+.dossier::before { content: ""; display: block; height: 72px; background: radial-gradient(circle, #fff 5px, transparent 5.6px) 0 0 / 34px 34px, radial-gradient(circle, #fff 5px, transparent 5.6px) 17px 17px / 34px 34px, var(--deep); animation: slide 5s linear infinite; }
 .dossier .wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 40px; padding-top: 64px; align-items: end; }
-.dossier .wrap > div { padding-bottom: 72px; }
+.dossier .wrap > div:not(.doll) { padding-bottom: 72px; }
 dl { margin-top: 30px; }
 dl > div { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 6px 20px; padding: 14px 0; border-top: 2px solid #dfe4ec; }
 dt { font-weight: 600; color: #5c6475; }
@@ -76,33 +104,79 @@ dd { font-weight: 700; }
 .faces { background: var(--ice); color: var(--ink); padding-block: 72px 80px; }
 #grid { list-style: none; margin-top: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 #grid li { background: var(--snow); border-radius: 22px; overflow: hidden; text-align: center; font-weight: 700; padding-bottom: 12px; }
-#grid img { width: 100%; aspect-ratio: 4 / 3; background: #dfeefc; margin-bottom: 10px; transition: scale .2s; transform-origin: 50% 100%; }
-#grid li:hover img { scale: 1.06; }
+#grid li { cursor: default; }
+#grid li > div { position: relative; aspect-ratio: 420 / 316; background: #dfeefc; margin-bottom: 10px; overflow: hidden; transition: scale .25s cubic-bezier(.3, 1.5, .5, 1); transform-origin: 50% 100%; }
+#grid img, #grid video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#grid video { opacity: 0; } #grid video.on { opacity: 1; }
+#grid video::-webkit-media-controls { display: none !important; }
+#grid li:hover > div { scale: 1.07; }
+#grid li.boop { animation: boop .4s ease-out; }
+.doll { position: relative; } .doll img { width: 100%; }
 
 /* как говорить */
 .talk { background: var(--coal); }
 .talk .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: end; padding-top: 72px; }
-.talk .wrap > div { padding-bottom: 76px; }
+.talk .wrap > div:not(.doll) { padding-bottom: 76px; }
 .talk dl > div { grid-template-columns: 7em minmax(0, 1fr); border-color: #3b404d; }
 .talk dt { font: 600 18px/1.5 var(--big); color: var(--ice); }
 .talk dd { font-weight: 500; }
+.sway span { display: inline-block; animation: sway .88s ease-in-out infinite alternate; } .sway span + span { animation-delay: -.88s; }
 
 /* создатель: полоски её рукава */
-.author::before { content: ""; display: block; height: 54px; background: repeating-linear-gradient(90deg, var(--snow) 0 46px, var(--deep) 46px 62px); }
+.author::before { content: ""; display: block; height: 54px; background: repeating-linear-gradient(90deg, var(--snow) 0 46px, var(--deep) 46px 62px) 0 0 / 62px 100%; animation: sleeve 6s linear infinite; }
 .author .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 56px; align-items: center; padding-block: 72px 80px; }
 .author svg { width: 100%; }
+/* Ёжик: печатает, моргает, шуршит иголками, от нажатия пугается. */
+#hedgehog { overflow: visible; cursor: pointer; }
+#hedgehog :is(.spikes, .eye, .nose, .ear, .glow) { transform-box: fill-box; transform-origin: 50% 100%; }
+.spikes { animation: puff 1.6s ease-in-out infinite alternate; } .scared .spikes { animation: scare .8s ease-out; }
+#hedgehog .eye { transform-origin: 50% 50%; animation: wink 3.7s infinite; }
+#hedgehog .nose { transform-origin: 0 50%; animation: type .9s ease-in-out infinite; animation-composition: accumulate; }
+.paw { animation: type .24s ease-in-out infinite; }
+#hedgehog .glow { transform-origin: 50% 50%; animation: beat 1.8s infinite; }
+.code text { opacity: 0; animation: line 3.2s linear infinite; } .code text:nth-child(2) { animation-delay: .8s; } .code text:nth-child(3) { animation-delay: 1.6s; } .code text:nth-child(4) { animation-delay: 2.4s; }
 .author p { margin-top: 16px; font-size: 18px; max-width: 36em; }
 .author .links { margin-top: 26px; }
 
-.end { background: var(--deep); }
+.end { background: var(--deep); position: relative; overflow: clip; }
+.end .wrap { position: relative; }
+/* Зал с палочками, как в её песне */
+.crowd { position: absolute; inset: auto 0 0; height: 130px; }
+.crowd i { position: absolute; bottom: -14px; width: 9px; height: var(--h); margin-left: -4px; border-radius: 9px; background: linear-gradient(var(--ice) 62%, #3b4254 62%); box-shadow: 0 -8px 26px 0 #a9d2f855; transform-origin: 50% 130%; animation: stick 1.1s var(--d) ease-in-out infinite alternate; opacity: .8; }
+.crowd .white { background: linear-gradient(#fff 62%, #3b4254 62%); } .crowd .rose { background: linear-gradient(var(--pink) 62%, #3b4254 62%); }
 .end .wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: center; padding-top: 64px; }
-.end .wrap > div { padding-bottom: 72px; }
+.end .wrap > div:not(.doll) { padding-bottom: 72px; }
 .end .links { margin-top: 26px; max-width: 460px; }
 footer { background: #111319; color: var(--mute); padding: 26px max(20px, calc(50vw - 580px)) 34px; display: flex; flex-wrap: wrap; gap: 8px 40px; justify-content: space-between; font-size: 15px; }
 
 @keyframes turn { to { transform: rotate(1turn); } }
 @keyframes hop { 0% { transform: scale(1.05, .93); } 55% { transform: scale(.98, 1.03); } 100% { transform: none; } }
-@keyframes weigh { from { translate: 0 22px; } to { translate: 0 -22px; } }
+@keyframes weigh { 0%, 50%, 100% { transform: none; animation-timing-function: cubic-bezier(.36, 0, .64, 1); } 25% { transform: translateY(-34px) rotate(-6deg); animation-timing-function: cubic-bezier(.36, 0, .64, 1); } 75% { transform: translateY(34px) rotate(6deg); animation-timing-function: cubic-bezier(.36, 0, .64, 1); } }
+@keyframes sway { from { transform: translateY(-4px) rotate(-5deg); } to { transform: translateY(4px) rotate(5deg); } }
+@keyframes title { from { letter-spacing: .12em; } to { letter-spacing: 0; } }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes grow { from { transform: scale(0); } }
+@keyframes ripple { from { opacity: .9; transform: scale(.9); } to { opacity: 0; transform: scale(1.24); } }
+@keyframes float { from { transform: translateY(16px) rotate(-7deg); } to { transform: translateY(-20px) rotate(9deg); } }
+@keyframes rise { from { transform: translateY(70%) rotate(8deg); opacity: 0; } }
+@keyframes leap { 0%, 100% { transform: none; } 35% { transform: translateY(-13%) rotate(-3deg); } 70% { transform: translateY(3%) scaleY(.96); } }
+@keyframes peek { from { transform: translateY(55%); opacity: 0; } }
+@keyframes slide { to { background-position: 34px 0, 51px 17px, 0 0; } }
+@keyframes sleeve { to { background-position: 62px 0; } }
+@keyframes beat { 0%, 30%, 100% { transform: none; } 10% { transform: scale(1.24); } 20% { transform: scale(1.02); } 26% { transform: scale(1.14); } }
+@keyframes nudge { 30% { transform: rotate(-14deg) scale(1.12); } 65% { transform: rotate(11deg) scale(1.12); } }
+@keyframes fly { 45% { transform: translate(16px, -14px) scale(.8); opacity: 0; } 46% { transform: translate(-16px, 14px) scale(.8); opacity: 0; } }
+@keyframes up { from { transform: translateY(34px); opacity: 0; } }
+@keyframes side { from { transform: translateX(-44px); opacity: 0; } }
+@keyframes pop { from { transform: translateY(50px) scale(.8) rotate(-4deg); opacity: 0; } }
+@keyframes bob { from { transform: translateY(100%); } }
+@keyframes boop { 25% { transform: scale(.93) rotate(-2deg); } 60% { transform: scale(1.05) rotate(1.5deg); } }
+@keyframes stick { from { transform: rotate(calc(var(--a) * -1)); } to { transform: rotate(var(--a)); } }
+@keyframes type { 0%, 100% { transform: none; } 50% { transform: translateY(-7px); } }
+@keyframes wink { 0%, 92%, 100% { transform: none; } 96% { transform: scaleY(.1); } }
+@keyframes puff { from { transform: none; } to { transform: scale(1.018, 1.03); } }
+@keyframes scare { 0%, 100% { transform: none; } 12%, 60% { transform: scale(1.16, 1.22); } 24%, 40% { transform: scale(1.13, 1.17) rotate(-1.5deg); } 32%, 50% { transform: scale(1.13, 1.17) rotate(1.5deg); } }
+@keyframes line { 0% { transform: translateY(14px); opacity: 0; } 20% { opacity: 1; } 100% { transform: translate(18px, -96px) rotate(14deg); opacity: 0; } }
 
 /* широкий экран: слово во всю ширину, она посередине, справа кнопки */
 @media (min-width: 1040px) {
@@ -125,13 +199,13 @@ footer { background: #111319; color: var(--mute); padding: 26px max(20px, calc(5
   .say { min-height: 72px; padding-block: 10px; margin-block: 10px 12px; }
   [data-pose=cinema]::before, [data-pose=cinema]::after { height: 10px; }
   .dossier .wrap, .talk .wrap, .author .wrap, .end .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-  .dossier .wrap > div, .talk .wrap > div { padding-bottom: 0; }
+  .dossier .wrap > div:not(.doll), .talk .wrap > div:not(.doll) { padding-bottom: 0; }
   .talk .wrap { padding-bottom: 56px; }
   .dossier .wrap, .talk .wrap, .author .wrap { padding-top: 52px; }
-  .dossier img, .talk img, .end img { width: min(300px, 78%); margin-inline: auto; }
-  .talk img { order: 2; margin-bottom: -56px; }
-  .end .wrap > img { order: 2; }
-  .end .wrap > div { padding-bottom: 8px; }
+  .doll { width: min(320px, 84%); margin-inline: auto; }
+  .talk .doll { order: 2; margin-bottom: -56px; }
+  .end .doll { order: 2; }
+  .end .wrap > div:not(.doll) { padding-bottom: 8px; }
   .author svg { width: 260px; margin-inline: auto; }
   dl > div { grid-template-columns: 7.6em minmax(0, 1fr); }
   .talk dl > div { grid-template-columns: minmax(0, 1fr); }
