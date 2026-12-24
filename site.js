@@ -168,6 +168,8 @@
     target.play().catch(() => {});
   } }, { threshold: .15 });
   all('#grid video').forEach((one) => mirror.observe(one));
+  // Первый экран уже ожил — картинки рожиц грузим заранее, чтобы при прокрутке не было пустых карточек.
+  if (!thrifty) setTimeout(() => all('#grid img').forEach((one) => { one.loading = 'eager'; }), 4000);
 
   /* ---------- Страница ---------- */
   if (!calm) {
