@@ -1,5 +1,8 @@
 /* Сайт Лагси. Ссылки, реплики и факты меняются здесь, в начале файла. */
 {
+  /* Ближайший эфир: полоса сверху с отсчётом. Каждый видит время по своим часам. Эфира нет — start: ''. */
+  const EFIR = { start: '2026-12-24T20:00:00+05:00', name: 'Первый эфир', hours: 4, hello: 'Первый эфир уже сегодня. Я совсем не волнуюсь. Это ты волнуешься.' };
+
   const LINKS = [
     { name: 'TikTok', note: '@hezztec, эфиры здесь', url: 'https://www.tiktok.com/@hezztec', look: 'snow note',
       icon: 'M16.6 2h-3.5v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.5 6.5 0 1 0 5.500 6.400V8.600a7.700 7.700 0 0 0 4.400 1.400V6.500a4.400 4.400 0 0 1-4.400-4.500z' },
@@ -51,6 +54,29 @@
   $('facts').innerHTML = FACTS.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   $('grid').innerHTML = FACES.map(([f, t]) => `<li><div><img src="img/face-${f}.webp" width="420" height="316" loading="lazy" alt="Лицо Лагси: ${t}">${calm || thrifty ? '' : `<video data-src="video/face-${f}.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>`}</div>${t}</li>`).join('');
   $('year').textContent = new Date().getFullYear();
+
+  /* ---------- Ближайший эфир ---------- */
+  const start = Date.parse(EFIR.start), strip = $('efir');
+  const early = () => start - Date.now(), today = (d) => new Date(d).toDateString();
+  function announce() {
+    const left = early(), when = new Date(start), clock = when.toLocaleTimeString('ru', { hour: '2-digit', minute: '2-digit' });
+    const show = Boolean(start) && left > -EFIR.hours * 3600e3;
+    strip.hidden = !show; document.body.classList.toggle('soon', show);
+    if (!show) return false;
+    if (left <= 0) {
+      $('efir-what').textContent = `Эфир с ${clock}`; $('efir-when').textContent = 'Я уже там. Наверное. Проверь'; $('efir-left').textContent = 'Зайти';
+      return true;
+    }
+    const day = today(start) === today(Date.now()) ? 'сегодня' : today(start) === today(Date.now() + 864e5) ? 'завтра' : when.toLocaleDateString('ru', { day: 'numeric', month: 'long' });
+    const s = Math.ceil(left / 1000), two = (n) => String(n).padStart(2, '0'), days = Math.floor(s / 86400);
+    $('efir-what').textContent = `${EFIR.name} ${day} в ${clock}`; $('efir-when').textContent = 'по твоему времени';
+    $('efir-left').textContent = 'через ' + (days ? `${days} ${word(days, 'день', 'дня', 'дней')}` : `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`);
+    return true;
+  }
+  if (announce()) { const tick = setInterval(() => { if (!announce()) clearInterval(tick); }, 1000); }
+  if (early() > 0 && today(start) === today(Date.now())) { POSES[0][1] = EFIR.hello; $('say').textContent = EFIR.hello; }
+  // Сезонное само уходит со страницы.
+  all('[data-until]').forEach((one) => { if (Date.now() > Date.parse(one.dataset.until)) one.remove(); });
 
   /* ---------- Лагси на первом экране ---------- */
   const pose = $('pose'), hero = $('hero'), girl = $('girl'), say = $('say'), name = $('name');

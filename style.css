@@ -22,6 +22,13 @@ nav { display: flex; gap: 24px; }
 nav a { text-decoration: none; padding-block: 10px; font-weight: 600; font-size: 16px; color: var(--mute); }
 nav a:hover { color: var(--snow); }
 
+/* ближайший эфир */
+.efir { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 18px; padding: 11px 20px 12px; background: var(--ice); color: var(--ink); text-decoration: none; font-weight: 700; line-height: 1.4; }
+.efir[hidden] { display: none; }
+.efir b { font: 800 17px/1.4 var(--big); }
+.efir time { font: 800 17px/1.4 var(--big); font-variant-numeric: tabular-nums; }
+.efir:hover time { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
 /* кнопки */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 8px 22px; border-radius: 18px; font-weight: 800; text-decoration: none; transition: translate .15s, background .15s; }
 .btn:hover { translate: 0 -2px; }
@@ -180,8 +187,9 @@ footer { background: #111319; color: var(--mute); padding: 26px max(20px, calc(5
 
 /* широкий экран: слово во всю ширину, она посередине, справа кнопки */
 @media (min-width: 1040px) {
-  .hero { min-height: calc(100svh - 64px); display: grid; }
-  .scene { grid-area: 1 / 1; height: calc(100svh - 64px); min-height: 600px; max-height: 900px; }
+  .soon { --strip: 47px; }
+  .hero { min-height: calc(100svh - 64px - var(--strip, 0px)); display: grid; }
+  .scene { grid-area: 1 / 1; height: calc(100svh - 64px - var(--strip, 0px)); min-height: 600px; max-height: 900px; }
   h1 { font-size: min(25vw, 44svh); top: 1%; }
   .ring { width: min(56vw, 84svh); top: 17%; }
   #girl { height: 92%; bottom: -4%; }
@@ -195,6 +203,8 @@ footer { background: #111319; color: var(--mute); padding: 26px max(20px, calc(5
 }
 @media (max-width: 760px) {
   nav { display: none; }
+  .efir { gap: 0 12px; font-size: 15px; } .efir b { font-size: 16px; flex-basis: 100%; text-align: center; } .efir time { font-size: 15px; }
+  .soon .scene { height: min(41svh, 112vw); min-height: 270px; }
   .intro .btn { min-height: 52px; } .intro .links { gap: 8px; }
   .say { min-height: 72px; padding-block: 10px; margin-block: 10px 12px; }
   [data-pose=cinema]::before, [data-pose=cinema]::after { height: 10px; }
