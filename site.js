@@ -4,7 +4,7 @@
   const EFIR = { start: '2026-12-24T20:00:00+05:00', name: 'Первый эфир', hours: 4, hello: 'Первый эфир уже сегодня. Я совсем не волнуюсь. Это ты волнуешься.' };
 
   const LINKS = [
-    { name: 'TikTok', note: '@hezztec, эфиры здесь', url: 'https://www.tiktok.com/@hezztec', look: 'snow note',
+    { name: 'TikTok', note: '@lagsy.exe, эфиры здесь', url: 'https://www.tiktok.com/@lagsy.exe', look: 'snow note',
       icon: 'M16.6 2h-3.5v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.5 6.5 0 1 0 5.500 6.400V8.600a7.700 7.700 0 0 0 4.400 1.400V6.500a4.400 4.400 0 0 1-4.400-4.500z' },
     { name: 'Донат', note: 'скажу спасибо вслух', url: 'https://www.donationalerts.com/r/hezztec', look: 'ice beat',
       icon: 'M12 21s-8.500-5.300-8.500-11.400A4.700 4.700 0 0 1 12 6.700a4.700 4.700 0 0 1 8.500 2.900C20.500 15.700 12 21 12 21z' },
