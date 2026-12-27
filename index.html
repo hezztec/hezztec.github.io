@@ -34,6 +34,7 @@
     <a href="#dossier">Досье</a>
     <a href="#faces">Рожицы</a>
     <a href="#talk">Как говорить</a>
+    <a href="#board">Дарители</a>
     <a href="#author">Создатель</a>
   </nav>
   <a class="btn ice small" href="https://www.donationalerts.com/r/hezztec" target="_blank" rel="noopener">Донат</a>
@@ -106,6 +107,34 @@
   </div>
 </section>
 
+<section class="board" id="board" aria-labelledby="board-h">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="stage">
+      <h2 id="board-h"><s aria-hidden="true">Мои любимчики</s> <span>Таблица дарителей</span></h2>
+      <p class="puff" id="board-say" aria-live="polite">Я никого не запоминала. Имена на рукаве? Это узор такой.</p>
+      <button id="keeper" type="button" aria-label="Потыкать Лагси, чтобы она отреагировала"><img src="img/list.webp" width="592" height="696" alt="Лагси скрестила руки, надулась и смотрит в сторону" loading="lazy"><canvas width="592" height="696" aria-hidden="true"></canvas></button>
+      <ol class="podium" id="podium" aria-label="Первые три места"></ol>
+    </div>
+    <p class="board-note" id="board-state" role="status">Считаю подарки…</p>
+    <div class="finder" id="finder" hidden>
+      <label for="find">Найди себя на рукаве</label>
+      <input id="find" type="search" inputmode="search" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="40" placeholder="Начни писать ник">
+      <p id="nobody" role="status"></p>
+    </div>
+    <ol class="sleeves" id="rows" start="4" aria-label="Остальные места"></ol>
+    <div class="cuffs" id="cuffs" aria-hidden="true" hidden><i><img src="img/list-hand.webp" width="150" height="176" alt="" loading="lazy"></i><i><img src="img/list-hand.webp" width="150" height="176" alt="" loading="lazy"></i></div>
+    <button class="btn dark more" id="more" type="button" hidden aria-expanded="false" aria-controls="rows">Показать всех</button>
+    <div class="herbarium" id="herbarium" hidden>
+      <h3>Гербарий</h3>
+      <p>Подарки по $0,01, почти одни розы. <s>Сохранила каждую.</s> Они сами засохли.</p>
+      <ul id="roses"></ul>
+      <button class="btn dark more" id="more-roses" type="button" hidden aria-expanded="false" aria-controls="roses">Весь гербарий</button>
+    </div>
+    <p class="small-print">Суммы примерные: по цене подарков для зрителя. Хочешь, чтобы твоего ника здесь не было? Напиши в эфире<span id="board-date"></span></p>
+  </div>
+</section>
+
 <section class="author" id="author">
   <div class="wrap">
     <svg id="hedgehog" viewBox="0 0 420 320" role="img" aria-label="Ёжик за ноутбуком">
@@ -156,5 +185,6 @@
 
 <script src="lagsy.js"></script>
 <script src="site.js"></script>
+<script src="board.js"></script>
 </body>
 </html>

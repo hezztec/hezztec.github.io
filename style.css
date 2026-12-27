@@ -223,3 +223,141 @@ footer { background: #111319; color: var(--mute); padding: 26px max(20px, calc(5
   .faces { padding-block: 52px 56px; }
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* таблица дарителей: Лагси клянётся, что никого не помнит, а все имена записаны у неё на рукаве.
+   Собрано из её же одежды: сверху рюши воротника, первым трём её шапка, остальные на полосатых рукавах. Фон — её румянец. */
+.board { --blush: #ffb6c4; --rim: #2a2832; position: relative; overflow: clip; background: var(--blush); color: var(--ink); padding-bottom: 76px; }
+.board::before { content: ""; display: block; position: relative; z-index: 1; height: 44px; background: radial-gradient(circle at 20px 21px, var(--blush) 3.6px, transparent 4.2px) 0 0 / 40px 44px, radial-gradient(circle at 20px 22px, #fff 19.4px, transparent 20px) 0 0 / 40px 44px, linear-gradient(#fff 22px, transparent 0); }
+.rays { position: absolute; inset: 20px 0 auto; height: 1000px; background: repeating-conic-gradient(from 5deg at 50% 350px, #ffcfd9 0 9.8deg, #ffcfd900 10deg 19.8deg, #ffcfd9 20deg); mask: linear-gradient(#000 60%, transparent); -webkit-mask: linear-gradient(#000 60%, transparent); }
+.board .wrap { position: relative; }
+.board [hidden] { display: none; }
+/* Правда зачёркнута поверх слов: одна и та же кривая черта в заголовке, под шапками и в гербарии. */
+.board s { position: relative; display: inline-block; text-decoration: none; white-space: nowrap; }
+.board s::after { content: ""; position: absolute; inset: 20% -5px 10%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M2 14C24 8 42 17 66 12s40 5 66 0 44 4 66-3' fill='none' stroke='%23d92b55' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat; transform-origin: 100% 50%; transition: transform .4s cubic-bezier(.5, 0, .2, 1); pointer-events: none; }
+.board h2 s::after { inset: 18% -8px 6%; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 24' preserveAspectRatio='none'%3E%3Cpath d='M2 11C24 5 42 14 66 9s40 5 66 0 44 3 66-2C170 13 130 14 96 17S60 15 24 19' fill='none' stroke='%23d92b55' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+.board .bare s::after { transform: scaleX(0); }
+
+.stage { display: grid; grid-template: "title girl say" auto "podium podium podium" auto / minmax(0, 1fr) 476px minmax(0, 1fr); }
+.board h2 { grid-area: title; position: relative; z-index: 1; pointer-events: none; padding-top: 54px; font-size: clamp(30px, 3.5vw, 46px); }
+.board h2 s { display: block; width: fit-content; font-size: .62em; line-height: 1.5; margin-bottom: 4px; }
+.puff { grid-area: say; position: relative; z-index: 2; align-self: start; margin: 78px 0 0 0; padding: 16px 20px 17px; border-radius: 24px; background: #fff; font-weight: 700; font-size: 18px; line-height: 1.4; text-wrap: balance; }
+.puff::before { content: ""; position: absolute; left: -15px; top: 34px; width: 24px; height: 22px; background: #fff; clip-path: polygon(0 100%, 100% 0, 100% 78%); }
+.puff.now { animation: puffed .42s cubic-bezier(.3, 1.6, .5, 1); }
+#keeper { grid-area: girl; position: relative; display: block; width: 100%; aspect-ratio: 592 / 696; padding: 0; border: 0; background: none; cursor: pointer; }
+#keeper img, #keeper canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#keeper canvas { opacity: 0; }
+#keeper img, #keeper canvas { mask: linear-gradient(#000 90%, transparent); -webkit-mask: linear-gradient(#000 90%, transparent); }
+
+/* Награда: её шапка. Белая, с ушками, вышитой мордочкой и чёрной каймой; на лбу ник, на кайме сумма. */
+.podium { grid-area: podium; position: relative; z-index: 1; list-style: none; margin: -186px 0 0; padding: 0; display: grid; pointer-events: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.prize { display: grid; justify-items: center; gap: 14px; text-align: center; }
+.p-1 { grid-area: 1 / 2; } .p-2 { grid-area: 1 / 1; margin-top: 52px; rotate: -2.5deg; } .p-3 { grid-area: 1 / 3; margin-top: 52px; rotate: 2.5deg; }
+.hat { --ear: 74px; position: relative; display: block; width: 100%; padding: 34px 0 9px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; pointer-events: auto; transition: translate .2s cubic-bezier(.3, 1.5, .5, 1); }
+.p-2 .hat, .p-3 .hat { --ear: 58px; padding-top: 26px; }
+.hat .ear { position: absolute; z-index: 2; top: 0; left: 6%; width: var(--ear); overflow: visible; fill: #fff; transform-origin: 60% 100%; transition: rotate .25s cubic-bezier(.3, 1.6, .5, 1); }
+.hat .ear .edge { fill: none; stroke: var(--rim); stroke-width: 2.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hat .ear .patch { fill: #d6d1e0; } .hat .ear .plaid { fill: none; stroke: #6a6577; stroke-width: 1.6; opacity: .75; } .hat .ear + .ear :is(.patch, .plaid) { display: none; }
+.hat .ear + .ear { left: auto; right: 6%; scale: -1 1; }
+.dome { position: relative; display: grid; justify-items: center; align-content: center; gap: 8px; min-height: 158px; padding: 24px 28px 20px; border: 2.5px solid var(--rim); border-bottom: 0; border-radius: 50% / 64px 64px 16px 16px; background: linear-gradient(#fff 54px, #fff0 112px), linear-gradient(90deg, #d8d1e6, #fff 17% 81%, #d0c8e0); }
+.p-2 .dome, .p-3 .dome { min-height: 120px; padding: 20px 22px 16px; gap: 5px; border-radius: 50% / 50px 50px 12px 12px; }
+.p-2 .hat .ear, .p-3 .hat .ear { left: 8%; } .p-2 .hat .ear + .ear, .p-3 .hat .ear + .ear { left: auto; right: 8%; }
+.hat .nick { position: relative; z-index: 3; display: block; width: 100%; font: 800 var(--fit, 46px)/1.12 var(--big); letter-spacing: -.03em; white-space: nowrap; }
+.hat .nick.long { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; letter-spacing: -.02em; margin-top: 8px; }
+.hat .nick span { display: inline-block; unicode-bidi: isolate; }
+.hat .nick.long span { display: inline; }
+.muzzle { width: 92px; fill: none; stroke: var(--rim); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.p-2 .muzzle, .p-3 .muzzle { width: 68px; }
+.muzzle .shut, .muzzle .cheek { opacity: 0; transition: opacity .15s; } .muzzle .cheek { fill: #ff8fa6; stroke: none; }
+.trim { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0 14px; margin: -16px -1% 0; padding: 27px 16px 15px; border-radius: 8px 8px 50% 50% / 8px 8px 22px 22px; background: linear-gradient(90deg, #17161d, #302e39 20% 78%, #17161d); box-shadow: 0 9px 0 #ea7490; color: #fff; }
+.trim small { font-weight: 700; font-size: 17px; color: var(--ice); white-space: nowrap; }
+.trim b { font: 800 34px/1.1 var(--big); font-variant-numeric: tabular-nums; }
+.p-2 .trim, .p-3 .trim { gap: 0 10px; margin-top: -12px; padding-block: 20px 12px; } .p-2 .trim small, .p-3 .trim small { font-size: 15px; } .p-2 .trim b, .p-3 .trim b { font-size: 24px; }
+.hat:focus-visible { outline: 3px solid var(--rim); outline-offset: 10px; border-radius: 26px; }
+.bare .hat { translate: 0 -5px; } .bare .ear { rotate: 9deg; } .bare .ear + .ear { rotate: -9deg; }
+.bare .muzzle .open { opacity: 0; } .bare .muzzle :is(.shut, .cheek) { opacity: 1; }
+/* Пока смотрят на шапку, Лагси прячет лицо, а правда из-под черты видна. */
+.remark { pointer-events: auto; max-width: 21em; font-weight: 700; font-size: 17px; line-height: 1.45; text-wrap: balance; }
+.remark s { display: inline; }
+
+/* Рукава: белый отрезок — человек, чёрная полоска — шов между людьми. */
+.board-note { margin-top: 30px; text-align: center; font-weight: 700; }
+.finder { width: min(470px, 100%); margin: 58px auto 34px; }
+.finder label { display: block; margin-bottom: 9px; text-align: center; font: 800 21px/1.25 var(--big); letter-spacing: -.01em; }
+.finder input { width: 100%; min-height: 56px; padding: 12px 20px; border: 3px solid var(--rim); border-radius: 18px; background: #fff; color: var(--ink); color-scheme: light; font: 700 17px/1.3 Manrope, "Segoe UI", system-ui, sans-serif; }
+.finder input::placeholder { color: #6b6577; opacity: 1; }
+.finder input:focus-visible { outline: 3px solid #fff; outline-offset: 0; }
+#nobody { text-wrap: balance; min-height: 1.5em; margin-top: 9px; text-align: center; font-weight: 700; font-size: 16px; }
+.sleeves { list-style: none; margin: 0 auto; padding: 0; width: min(960px, 100%); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+/* Белый отрезок выпуклый снизу, под ним такая же дугой чёрная полоска: вместе это круглый рукав, к манжете он уже. */
+.sleeves li { --slim: calc(var(--at) * 4%); position: relative; z-index: calc(200 - var(--row)); display: grid; grid-template-columns: 2.5em minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 66px; margin: 0 var(--slim) -2px; padding: 21px 22px 9px 18px; border: solid var(--rim); border-width: 0 2.5px; border-radius: 0 0 50% 50% / 0 0 16px 16px; background: linear-gradient(90deg, #cfc8df, #f0edf7 9%, #fff 24% 72%, #ebe6f3 91%, #c4bcd7); box-shadow: 0 11px 0 var(--rim); }
+.sleeves li.first { min-height: 100px; padding-top: 55px; margin-top: 18px; border-radius: 40px 40px 50% 50% / 40px 40px 16px 16px; }
+/* Рюша на плече, как у её платья: из-под неё рукав и выходит. */
+.sleeves li.first::after { content: ""; position: absolute; left: 50%; top: -18px; width: calc(38px * var(--lace, 13)); height: 58px; translate: -50% 0; border-radius: 50% 50% 0 0 / 40px 40px 0 0; background: radial-gradient(circle at 19px 38px, #0000 2.6px, #bdb4d2 2.8px 4.4px, #0000 4.8px) 0 0 / 38px 58px, radial-gradient(4px 17px at 0 31px, #cfc7de, #0000) 0 0 / 38px 58px, radial-gradient(4px 17px at 38px 31px, #cfc7de, #0000) 0 0 / 38px 58px, radial-gradient(circle at 19px 38px, #fff 18.4px, #0000 19px) 0 0 / 38px 58px, linear-gradient(#fff 38px, #0000 0); filter: drop-shadow(2px 0 0 var(--rim)) drop-shadow(-2px 0 0 var(--rim)) drop-shadow(0 2.5px 0 var(--rim)) drop-shadow(0 -2px 0 var(--rim)); }
+.sleeves li.last { min-height: 88px; padding-bottom: 27px; border-bottom-width: 2.5px; border-radius: 0 0 50% 50% / 0 0 58px 58px; box-shadow: none; }
+.sleeves li.first.last { min-height: 124px; padding-bottom: 27px; }
+.sleeves li.fold:not(.last)::before { z-index: -1; content: ""; position: absolute; inset: 0; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='60' fill='none' stroke='%23a79dc0' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M2 43c22 0 42 4 60 13M2 51c14 0 26 2 38 7' opacity='.45'/%3E%3C/svg%3E") 0 100% no-repeat; }
+.sleeves li.fold.right::before { scale: -1 1; }
+
+.sleeves .no { font: 800 17px/1 var(--big); color: #b81f45; font-variant-numeric: tabular-nums; }
+.sleeves .nick { text-align: left; font-weight: 800; font-size: 18px; line-height: 1.25; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; unicode-bidi: isolate; }
+.sleeves .sum { font: 800 17px/1 var(--big); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.board .secret { font-style: italic; }
+.sleeves.fresh li { animation: tug .5s calc(var(--n) * 24ms) backwards cubic-bezier(.25, 1.3, .5, 1); }
+.sleeves.found { grid-template-columns: minmax(0, 1fr); width: min(456px, 100%); }
+.sleeves .nick b { font-weight: inherit; }
+.sleeves.found .nick b { background: linear-gradient(#ffc3cf, #ffc3cf) 0 90% / 100% .5em no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sleeves.found li { grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; } .sleeves.found .no::after { content: " место"; font: 700 14px/1 Manrope, "Segoe UI", sans-serif; }
+.cuffs { position: relative; margin: 0 auto; width: min(960px, 100%); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; justify-items: center; }
+.cuffs i { position: relative; width: 45%; height: 182px; margin-top: -18px; }
+.cuffs i::before { content: ""; position: absolute; z-index: 1; inset: 0 0 auto; height: 78px; border: solid var(--rim); border-width: 0 2.5px 2.5px; border-radius: 0 0 50% 50% / 0 0 14px 14px; background: linear-gradient(90deg, #9d95b577, #fff0 18% 80%, #9d95b588), repeating-linear-gradient(90deg, #f3f0f8 0 9px, #c6bed7 9px 12px); }
+.cuffs img { position: absolute; top: 34px; left: 50%; width: 126px; translate: -50% 0; }
+.cuffs i + i img { scale: -1 1; }
+.found + .cuffs { grid-template-columns: minmax(0, 1fr); width: min(456px, 100%); } .found + .cuffs i + i { display: none; }
+
+.more { display: flex; margin: 22px auto 0; border: 0; font: 800 17px/1.25 Manrope, "Segoe UI", sans-serif; cursor: pointer; }
+
+/* Гербарий: по одной розе от каждого, все ники видны. */
+.herbarium { margin-top: 64px; text-align: center; }
+.herbarium h3 { margin: 0; font: 800 clamp(26px, 3.4vw, 40px)/1.1 var(--big); letter-spacing: -.02em; }
+.herbarium > p { text-wrap: balance; margin-top: 10px; font-weight: 700; font-size: 18px; }
+#roses { list-style: none; margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 20px; }
+#roses li { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; font-weight: 700; font-size: 17px; line-height: 1.35; }
+#roses li span { unicode-bidi: isolate; overflow-wrap: anywhere; }
+#roses svg { flex: none; width: 24px; height: 28px; rotate: var(--r); }
+#roses.short { max-height: 300px; overflow: hidden; mask: linear-gradient(#000 62%, transparent); -webkit-mask: linear-gradient(#000 62%, transparent); }
+.board .small-print { max-width: 44em; margin: 54px auto 0; text-align: center; font-size: 15px; line-height: 1.5; font-weight: 600; text-wrap: balance; }
+.small-print span::before { content: ". Обновлено: "; }
+.small-print span:empty { display: none; }
+
+@keyframes puffed { from { transform: scale(.86) rotate(-2deg); } }
+@keyframes tug { from { transform: translateY(-26px); opacity: 0; } }
+@keyframes donned { from { transform: translateY(-90px) rotate(var(--lean, 7deg)); opacity: 0; } }
+.prize.in { animation: donned .75s calc(.15s + var(--n) * 130ms) backwards cubic-bezier(.3, 1.45, .5, 1); }
+
+@media (max-width: 1039px) {
+  .stage { grid-template: "title title" auto "say say" auto "girl girl" auto "podium podium" auto / minmax(0, 1fr) minmax(0, 1fr); }
+  .board h2 { padding-top: 30px; text-align: center; } .board h2 s { margin-inline: auto; }
+  .puff { justify-self: center; margin: 18px 0 0; max-width: 380px; text-align: center; }
+  .puff::before { left: 50%; top: auto; bottom: -15px; width: 22px; height: 18px; clip-path: polygon(0 0, 100% 0, 30% 100%); }
+  #keeper { width: min(440px, 100%); margin: 0 auto; }
+  .podium { margin-top: calc(-78px - min(440px, 100vw - 40px) * .176); }
+}
+@media (max-width: 760px) {
+  .podium { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 18px; }
+  .p-1 { grid-area: 1 / 1 / auto / span 2; } .p-2 { grid-area: 2 / 1; margin-top: 0; } .p-3 { grid-area: 2 / 2; margin-top: 14px; }
+  .p-1 .hat { width: 94%; }
+  .p-2 .hat, .p-3 .hat { --ear: 46px; padding-top: 20px; }
+  .p-2 .dome, .p-3 .dome { min-height: 92px; padding-inline: 14px; }
+  .p-2 .trim, .p-3 .trim { gap: 0 7px; padding-inline: 8px; } .p-2 .trim small, .p-3 .trim small { font-size: 14px; } .p-2 .trim b, .p-3 .trim b { font-size: 20px; }
+  .remark { font-size: 16px; } .p-2 .remark, .p-3 .remark { font-size: 15px; }
+  .puff { font-size: 17px; }
+  .finder { margin-top: 44px; }
+  .sleeves, .cuffs { grid-template-columns: minmax(0, 1fr); }
+  .sleeves li { --slim: calc(var(--at) * 3%); padding-inline: 14px 16px; }  .sleeves li:not(.found li) { grid-template-columns: 2.2em minmax(0, 1fr) auto; } .sleeves .blank { display: none; }
+  .cuffs i + i { display: none; }
+  #roses { gap: 7px 15px; } #roses li { font-size: 16px; } #roses.short { max-height: 380px; }
+}
+@media (min-width: 1040px) and (max-height: 800px) {
+  .stage { grid-template-columns: minmax(0, 1fr) 436px minmax(0, 1fr); }
+  .podium { margin-top: -172px; }
+}
