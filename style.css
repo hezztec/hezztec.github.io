@@ -224,6 +224,22 @@ footer { background: #111319; color: var(--mute); padding: 26px max(20px, calc(5
 }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
 
+/* песни: у каждой своя палочка, как в зале на её концерте. Навёл или нажал — зажглась. */
+.songs { background: var(--deep); padding-block: 72px 80px; }
+.songs-tip { margin-top: 22px; min-height: 28px; color: var(--ice); font-weight: 700; }
+.setlist { margin-top: 26px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 28px; align-items: start; }
+.setlist h3 { margin: 0 0 14px; font: 600 18px/1.3 var(--big); color: var(--snow); }
+.setlist ul { list-style: none; margin: 0; padding: 0; }
+.setlist button { position: relative; display: block; width: 100%; padding: 9px 10px 9px 24px; border: 0; background: none; color: inherit; font: inherit; line-height: 1.35; text-align: left; cursor: pointer; border-radius: 10px; }
+.setlist button::before { content: ""; position: absolute; left: 6px; top: 9px; bottom: 9px; width: 6px; border-radius: 6px; background: #3b4254; transform-origin: 50% 100%; transition: transform .25s cubic-bezier(.3, 1.7, .5, 1), background-color .2s, box-shadow .2s; }
+.setlist li:nth-child(3n+1) { --stick: var(--ice); } .setlist li:nth-child(3n+2) { --stick: #fff; } .setlist li:nth-child(3n) { --stick: var(--pink); }
+.setlist b { display: block; font-weight: 700; overflow-wrap: anywhere; } .setlist span { display: block; color: var(--mute); font-size: 15px; }
+.setlist button:is(:hover, :focus-visible, .lit)::before { background: var(--stick); box-shadow: 0 0 16px 1px color-mix(in srgb, var(--stick) 55%, transparent); transform: rotate(9deg); }
+.setlist .lit b { color: var(--stick); }
+@media (max-width: 1039px) { .setlist { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .songs { padding-block: 52px 56px; } }
+@media (max-width: 460px) { .setlist { grid-template-columns: minmax(0, 1fr); gap: 32px; } .setlist ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 6px; } .setlist button { min-height: 44px; } }
+
 /* таблица дарителей: Лагси клянётся, что никого не помнит, а все имена записаны у неё на рукаве.
    Собрано из её же одежды: сверху рюши воротника, первым трём её шапка, остальные на полосатых рукавах. Фон — её румянец. */
 .board { --blush: #ffb6c4; --rim: #2a2832; position: relative; overflow: clip; background: var(--blush); color: var(--ink); padding-bottom: 76px; }

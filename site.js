@@ -171,6 +171,13 @@
   // Первый экран уже ожил — картинки рожиц грузим заранее, чтобы при прокрутке не было пустых карточек.
   if (!thrifty) setTimeout(() => all('#grid img').forEach((one) => { one.loading = 'eager'; }), 4000);
 
+  /* ---------- Песни ---------- */
+  $('setlist').addEventListener('click', async (e) => {
+    const song = e.target.closest('button'); if (!song) return;
+    const ask = `спой ${song.dataset.song}`; all('#setlist .lit').forEach((one) => one.classList.remove('lit')); song.classList.add('lit');
+    try { await navigator.clipboard.writeText(ask); $('songs-tip').textContent = `Скопировала: «${ask}». Вставь в чат эфира.`; } catch { $('songs-tip').textContent = `Напиши в чат эфира: «${ask}».`; }
+  });
+
   /* ---------- Страница ---------- */
   if (!calm) {
     // Разделы оживают, когда до них долистали.
